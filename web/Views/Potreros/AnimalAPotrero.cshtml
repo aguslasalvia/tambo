@@ -1,107 +1,47 @@
-@*--------------- HTLM TEMPALTE DEL LOGIN ---------------*@
 @using Dominio;
-<div class="back-button d-flex justify-content-center align-items-center position-absolute"
-    style="top: 40px; left: 100px; background-color: #48bf78; width: 100px; height: 50px; border-radius: 10px;">
-    <a href="~/Capataz/Home"
-        class="d-flex justify-content-center align-items-center text-white text-decoration-none fw-bold"
-        style="gap: 5px;">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" style="width: 20px; height: 20px;">
-            <path fill="#ffffff"
-                d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z" />
-        </svg>
-        Volver
-    </a>
+@{
+    ViewData["Title"] = "Asignar Animal a Potrero";
+}
+
+<div class="page page--narrow">
+    <div class="page-head">
+        @await Html.PartialAsync("_BackButton", "~/Capataz/Home")
+    </div>
+
+    <div class="card-surface">
+        <h2 class="mb-4" style="font-weight:800;color:var(--green-900);">Asignar animal libre a potrero</h2>
+
+        <form action="~/Potreros/AsignarAnimalAPotrero" method="post" class="form-stack">
+            <div class="field">
+                <label>Animal</label>
+                <select name="codigo" class="form-control">
+                    @foreach (Animal a in ViewBag.Animales)
+                    {
+                        <option value="@a.Id">ID @a.Id · @a.GetTipo() · @a.PesoActual kg · @a.Genero · ganancia @a.CalcularGanancia()</option>
+                    }
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Potrero</label>
+                <select name="potrero" class="form-control">
+                    @foreach (Potrero p in ViewBag.Potreros)
+                    {
+                        <option value="@p.Id">@p.Descripcion · @p.CantidadAnimalesPastan / @p.CantidadMaxAnimales animales</option>
+                    }
+                </select>
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">@ViewBag.Error</div>
+            }
+            @if (ViewBag.Exito != null)
+            {
+                <div class="alert alert-success">@ViewBag.Exito</div>
+            }
+
+            <input type="submit" value="Asignar">
+        </form>
+    </div>
 </div>
-
-
-<section class="d-flex flex-column justify-content-center align-items-center text-center">
-	<div>
-		<article>
-			<h1>Asignar animal libre a potrero</h1>
-
-
-
-			<form action="~/Potreros/AsignarAnimalAPotrero" method="post">
-				<select name="codigo" class="form-control">
-					@foreach (Animal a in ViewBag.Animales)
-					{
-						<option value="@a.Id">ID: @a.Id || Tipo:@a.GetTipo() || Peso Actual:@a.PesoActual ||
-							Sexo:@a.Genero || Ganancia Posible: @a.CalcularGanancia()</option>
-					}
-				</select>
-
-
-				<select name="potrero" class="form-control">
-					@foreach (Potrero p in ViewBag.Potreros)
-					{
-						<option value="@p.Id">Descripcion:@p.Descripcion || CantAnimales:@p.CantidadAnimalesPastan ||
-							MaxAnimales:@p.CantidadMaxAnimales</option>
-					}
-				</select>
-
-
-				<input type="submit" class="btn btn-primary" value="Ingresar">
-
-				@if (ViewBag.Error != null)
-				{
-					<div class="alert alert-danger">@ViewBag.Error</div>
-				}
-				@if (ViewBag.Exito != null)
-				{
-					<div class="alert alert-success">@ViewBag.Exito</div>
-				}
-			</form>
-		</article>
-	</div>
-</section>
-
-
-@*---------------LOGICA --------------- *@
-
-
-@*--------------- ESTILOS ---------------*@
-<style>
-	body {
-		font-family: sans-serif;
-		background: url("https://images.unsplash.com/photo-1454179083322-198bb4daae41?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D") center center no-repeat;
-		background-size: cover;
-	}
-
-	section {
-		width: 100%;
-		height: 80vh;
-	}
-
-
-	section>div {
-		width: 100%;
-		max-width: 600px;
-		background-color: #e2e2e2;
-		padding: 3rem 2rem;
-		border-radius: 8px;
-	}
-
-	article {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-	}
-
-
-	form>input[type="submit"] {
-		margin-top: 2rem;
-		width: 100%;
-		background-color: #48bf78;
-		border-color: #48bf78;
-		margin-bottom: 1rem;
-	}
-
-	form>input[type="submit"]:hover {
-		background-color: #3c9e63;
-		border-color: #3c9e63;
-	}
-
-	a {
-		text-align: left;
-	}
-</style>

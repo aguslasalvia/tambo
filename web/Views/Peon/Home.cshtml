@@ -1,75 +1,28 @@
 @using Microsoft.AspNetCore.Http
+@{
+    ViewData["Title"] = "Panel del Peón";
+}
 
-<section>
-	<div>
-		<h1>Bienvenido Peón: @Context.Session.GetString("NombreUsuario")</h1>
-		<div class="icons-grid">
-			<article>
-				<a href="~/Peon/PeonEspecifico?email=@Context.Session.GetString("Email")">Mis Datos</a>
-			</article>
-			<article>
-				<a href="~/Animal/Vacunacion">Registrar Vacunacion</a>
-			</article>
-			<article>
-				<a href="~/Tarea/TareasIncompletas">Tareas Incompletas</a>
-			</article>
-			<article>
-				<a href="~/Usuario/Logout">Cerrar Sesion</a>
-			</article>
-		</div>
-	</div>
-</section>
+<div class="dash">
+    <h1 class="dash__welcome">Hola, <span>@Context.Session.GetString("NombreUsuario")</span></h1>
+    <p class="dash__role">Panel del Peón</p>
 
-<style>
-	body {
-		background: url(https://images.unsplash.com/photo-1566040924976-f837330d1a5b?q=80&w=3174&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D) center center;
-	}
-
-	section {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		height: 80vh;
-	}
-
-	h1 {
-		text-align: center;
-		margin-bottom: 80px;
-	}
-
-	section>div {
-		width: 100%;
-		max-width: 1000px;
-		background: #ffffffa3;
-		padding: 50px 0;
-		border-radius: 10px;
-	}
-
-	.icons-grid {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		justify-items: center;
-		grid-row-gap: 20px;
-	}
-
-	.icons-grid article {
-		background-color: #48bf78;
-		width: 100%;
-		max-width: 150px;
-		aspect-ratio: 1/1;
-		border-radius: 10px;
-		cursor: pointer;
-	}
-
-	.icons-grid article a {
-		text-decoration: none;
-		color: white;
-		font-weight: bold;
-		height: 100%;
-		width: 100%;
-		display: inline-flex;
-		justify-content: center;
-		align-items: center;
-		text-align: center;
-	}
-</style>
+    <div class="tile-grid">
+        <a class="tile" href="~/Peon/PeonEspecifico?email=@Context.Session.GetString("Email")">
+            <span class="tile__icon">🪪</span>
+            Mis Datos
+        </a>
+        <a class="tile" href="~/Animal/Vacunacion">
+            <span class="tile__icon">💉</span>
+            Registrar Vacunación
+        </a>
+        <a class="tile" href="~/Tarea/TareasIncompletas">
+            <span class="tile__icon">✅</span>
+            Tareas Incompletas
+        </a>
+        <a class="tile tile--danger" href="~/Usuario/Logout">
+            <span class="tile__icon">🚪</span>
+            Cerrar Sesión
+        </a>
+    </div>
+</div>
