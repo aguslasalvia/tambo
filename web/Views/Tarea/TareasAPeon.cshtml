@@ -1,26 +1,47 @@
 @using Dominio
-<h1>Lista de Peones</h1>
+@{
+    ViewData["Title"] = "Lista de Peones";
+}
 
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Nombre Completo</th>
-            <th>Email</th>
-            <th>Fecha de Ingreso</th>
-            <th>Es residente</th>
-            <th>Nueva tarea</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (Peon u in ViewBag.ListaPeones)
-        {
-            <tr>
-                <td>@u.Nombre</td>
-                <td>@u.Email</td>
-                <td>@u.FechaIngreso.ToString("dd/MM/yyyy")</td>
-                <td>@u.Reside</td>
-                <td><a href="~/Usuario/UsuarioEspecifico?id=@u.Email">Asignar</a></td>
-            </tr>
-        }
-    </tbody>
-</table>
+<div class="page">
+    <div class="page-head">
+        <div>
+            <h1>Lista de Peones</h1>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Nombre completo</th>
+                    <th>Email</th>
+                    <th>Fecha de ingreso</th>
+                    <th>Residente</th>
+                    <th>Nueva tarea</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (Peon u in ViewBag.ListaPeones)
+                {
+                    <tr>
+                        <td>@u.Nombre</td>
+                        <td>@u.Email</td>
+                        <td>@u.FechaIngreso.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            @if (u.Reside)
+                            {
+                                <span class="badge-soft badge-yes">Sí</span>
+                            }
+                            else
+                            {
+                                <span class="badge-soft badge-no">No</span>
+                            }
+                        </td>
+                        <td><a class="btn btn-primary btn-sm" href="~/Usuario/UsuarioEspecifico?id=@u.Email">Asignar</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
