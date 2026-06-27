@@ -27,6 +27,20 @@ The **Domain Layer** promotes a clean structure and allows easier testing and re
 
 🚀 Built with the goal of applying real-world application structure, logic, and usability.
 
+🎨 **User Interface**
+The front-end is built with **Razor Views** and a custom **design system** layered on top of **Bootstrap 5**:
+
+- 🌿 A centralized theme in `wwwroot/css/site.css` (brand green palette, design tokens, and the **Inter** typeface) — no more per-view inline styles.
+- 🐄 Full-screen pasture **hero backgrounds** on the entry screens (login, sign-up, and the role dashboards).
+- ✨ **Glassmorphism** dashboard tiles, gradient table headers, status badges, and a sticky top bar showing the logged-in user and role.
+- 🧩 A reusable `_BackButton` partial and a consistent, role-aware layout shared across every view.
+
+▶️ **Running the project**
+```bash
+dotnet run --project web
+```
+Then open the URL shown in the console.
+
 ---
 
 ## 👥 Authors
